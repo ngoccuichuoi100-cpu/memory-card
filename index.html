@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Lật Bài - Memory Card</title>
+    <style>
+        body {
+            background-color: #2c3e50;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            text-align: center;
+        }
+
+        .stats {
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        button {
+            padding: 8px 16px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        /* Lưới chứa các lá bài */
+        .memory-game {
+            width: 640px;
+            height: 480px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 cột */
+            grid-gap: 15px;
+            perspective: 1000px;
+            /* Tạo hiệu ứng chiều sâu 3D khi lật */
+        }
+
+        /* Từng lá bài */
+        .card {
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            background-color: transparent;
+            height: 100%;
+        }
+
+        /* Khi lá bài có class .flipped, nó sẽ xoay 180 độ */
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Mặt trước và mặt sau của lá bài */
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            /* Giấu mặt phía sau khi lật */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Mặt trước chứa Emoji */
+        .card-front {
+            background-color: #ecf0f1;
+            transform: rotateY(180deg);
+            /* Ban đầu lật úp ra sau */
+        }
+
+        /* Mặt sau (Mặt màu xanh người chơi nhìn thấy lúc đầu) */
+        .card-back {
+            background-color: #3498db;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>Memory Card Game</h1>
+        <div class="stats">
+            <span id="score">Điểm: 0</span>
+            <button id="restart-btn">Chơi Lại</button>
+        </div>
+        <div class="memory-game" id="game-board"></div>
+    </div>
+
+    <script src="demo.js"></script>
+</body>
+
+</html>
